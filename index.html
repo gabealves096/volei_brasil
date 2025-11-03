@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Brasil nas Quadras — História do Vôlei Olímpico</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Oswald:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!doctype html>
+    <html lang="pt-BR">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Brasil nas Quadras — História do Vôlei Olímpico</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Oswald:wght@400;700&display=swap"
+            rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+        <style>
+            details {
+                background: rgba(255, 255, 255, 0.08);
+                border-radius: 8px;
+                padding: 10px 16px;
+                margin-bottom: 10px;
+                cursor: pointer;
+            }
+
+            summary {
+                font-weight: 700;
+                color: var(--accent);
+                cursor: pointer;
+            }
+
+            ul {
+                margin-top: 6px;
+                margin-bottom: 0;
+                padding-left: 20px;
+            }
+
+            :root {
+                --verde: #00923f;
+                --amarelo: #ffd400;
+                --azul: #002776;
+                --bg: #f7f8fa;
+                --card: #ffffffcc;
+                --text: #111;
+                --muted: #666;
+                --accent: var(--azul);
+                --maxw: 1100px;
+            }
+
+            [data-theme='dark'] {
+                --bg: #0b1020;
+                --card: #0f1724cc;
+                --text: #e6eef8;
+                --muted: #9fb0d4;
+                --accent: #0ea5a7;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            /* ======== FUNDO DO SITE ======== */
+            body {
+                font-family: 'Montserrat', system-ui, Segoe UI, Roboto, Arial;
+                margin: 0;
+                background: url('images/maracanazinho.jpeg') no-repeat center center fixed;
+                background-size: cover;
+                color: var(--text);
+                scroll-behavior: smooth;
+                position: relative;
+            }
+
+            /* camada escura para legibilidade */
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.45);
+                z-index: -1;
+            }
+
+            .container {
+                max-width: var(--maxw);
+                margin: 0 auto;
+                padding: 22px;
+            }
+
+            header {
+                background: linear-gradient(90deg, var(--verde), var(--azul));
+                color: #fff;
+                padding: 16px 0;
+                position: sticky;
+                top: 0;
+                z-index: 60;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            header .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .logo {
+                font-weight: 900;
+                font-family: 'Oswald', sans-serif;
+                letter-spacing: 1px;
+                font-size: 20px;
+            }
+
+            nav a {
+                color: rgba(255, 255, 255, 0.95);
+                text-decoration: none;
+                margin-left: 14px;
+                font-weight: 700;
+            }
+
+            .controls {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+            }
+
+            .btn {
+                background: rgba(255, 255, 255, 0.12);
+                border: none;
+                padding: 8px 10px;
+                border-radius: 8px;
+                color: #fff;
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+            section.card {
+                background: var(--card);
+                border-radius: 12px;
+                padding: 20px;
+                box-shadow: 0 6px 18px rgba(2, 6, 23, 0.2);
+                margin-bottom: 20px;
+                backdrop-filter: blur(4px);
+            }
+
+            h2 {
+                margin: 0 0 8px 0;
+            }
+
+            .small {
+                color: var(--muted);
+                font-size: 14px;
+            }
+
+            .timeline {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .timeline div {
+                padding: 8px;
+                border-radius: 8px;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.08));
+            }
+
+            .subtabs {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 12px;
+                flex-wrap: wrap;
+            }
+
+            .subtabs button {
+                background: #f0f0f0;
+                color: var(--text);
+                border-radius: 8px;
+                padding: 8px 10px;
+                border: none;
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+            .subtabs button.active {
+                background: var(--accent);
+                color: #fff;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 8px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+                text-align: left;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            }
+
+            /* medal classes */
+            .medal-ouro {
+                background: linear-gradient(90deg, #fff7d6, #fff1a8);
+            }
+
+            .medal-prata {
+                background: #f2f6fb;
+            }
+
+            .medal-bronze {
+                background: #fff2e6;
+            }
+
+            .section-row {
+                display: grid;
+                grid-template-columns: 1fr 420px;
+                gap: 18px;
+                align-items: start;
+            }
+
+            @media(max-width:900px) {
+                .section-row {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* profiles */
+            .profile-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+
+            @media(max-width:900px) {
+                .profile-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media(max-width:500px) {
+                .profile-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .profile {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                padding: 12px;
+                border-radius: 10px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.05));
+            }
+
+            .avatar {
+                width: 84px;
+                height: 84px;
+                border-radius: 8px;
+                background: linear-gradient(135deg, #e6e9ee, #cfd8e3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--muted);
+                font-weight: 700;
+                overflow: hidden;
+            }
+
+            .avatar img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            .profile h4 {
+                margin: 0;
+                font-size: 16px;
+            }
+
+            .profile p {
+                margin: 4px 0 0 0;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            footer {
+                padding: 18px 0;
+                color: var(--muted);
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(12px);
+                transition: all 600ms cubic-bezier(.2, .9, .2, 1);
+            }
+
+            .reveal.visible {
+                opacity: 1;
+                transform: none;
+            }
+
+            .topbtn {
+                position: fixed;
+                right: 18px;
+                bottom: 18px;
+                padding: 10px;
+                border-radius: 999px;
+                background: var(--accent);
+                color: #fff;
+                border: none;
+                cursor: pointer;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            }
+
+            .muted {
+                color: var(--muted);
+            }
+
+            .inline-medal {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 8px;
+                border-radius: 20px;
+                font-weight: 700;
+            }
+
+            .chart-wrap {
+                height: 220px;
+            }
+        </style>
+    </head>
+
+<body data-theme="light">
+    <!-- resto do corpo permanece igual -->
+</body>
+
+</html>
+
+
+<body data-theme="light">
+    <header>
+        <div class="container">
+            <div class="logo">Brasil nas Quadras</div>
+            <div class="controls">
+                <nav class="muted" style="margin-right:8px">
+                    <a href="#historia">História</a>
+                    <a href="#masculino" style="margin-left:8px">Masculino</a>
+                    <a href="#feminino" style="margin-left:8px">Feminino</a>
+                    <a href="#elencos" style="margin-left:8px">Elencos</a>
+                    <a href="#idolos" style="margin-left:8px">Ídolos</a>
+                </nav>
+                <button id="themeToggle" class="btn" title="Alternar tema">Tema</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+
+        <section id="introducao" class="card reveal">
+            <h2>O Vôlei Brasileiro e suas Conquistas</h2>
+            <p>
+                O voleibol brasileiro é sinônimo de excelência e tradição no cenário mundial.
+                Desde as primeiras participações olímpicas, o Brasil consolidou-se como uma das maiores potências do
+                esporte,
+                tanto no masculino quanto no feminino. Com gerações talentosas, técnicos visionários e uma estrutura
+                sólida
+                de formação de atletas, o país acumulou títulos expressivos em Olimpíadas, Campeonatos Mundiais e Ligas
+                Nacionais.
+            </p>
+            <p>
+                Ao longo das décadas, o Brasil conquistou o respeito e a admiração de torcedores em todo o mundo,
+                transformando o vôlei em um dos esportes mais populares e bem-sucedidos do país.
+                As seleções brasileiras colecionam medalhas e momentos históricos que inspiram novas gerações a seguir o
+                legado
+                de dedicação, técnica e paixão pela modalidade.
+            </p>
+        </section>
+
+
+        <section id="historia" class="card reveal">
+            <h2>História — Linha do Tempo</h2>
+            <p class="small">
+                Uma jornada de conquistas, superação e tradição. A trajetória do voleibol brasileiro é marcada por
+                gerações
+                talentosas, técnicos visionários e momentos inesquecíveis que colocaram o Brasil entre as maiores
+                potências do
+                esporte mundial.
+            </p>
+
+            <div class="timeline" id="timeline">
+                <div>
+                    <strong>1984:</strong> A seleção masculina conquista a <strong>medalha de prata em Los
+                        Angeles</strong>,
+                    revelando uma geração que mudaria o patamar do vôlei brasileiro. Foi o início da era moderna do
+                    esporte no país.
+                </div>
+                <div>
+                    <strong>1992:</strong> O Brasil alcança o topo do pódio ao conquistar o <strong>ouro em
+                        Barcelona</strong>.
+                    Sob o comando de José Roberto Guimarães, a equipe masculina consagra a “Geração de Ouro”, símbolo de
+                    talento e união.
+                </div>
+                <div>
+                    <strong>2008:</strong> A seleção feminina escreve seu nome na história com o <strong>ouro olímpico
+                        em Pequim</strong>.
+                    Lideradas por <em>Sheilla, Fofão e Paula Pequeno</em>, as atletas encantam o mundo com técnica e
+                    garra.
+                </div>
+                <div>
+                    <strong>2012:</strong> O bicampeonato feminino em <strong>Londres</strong> consolida o domínio do
+                    Brasil.
+                    Sob o comando de José Roberto Guimarães, o país se torna referência mundial no vôlei feminino.
+                </div>
+                <div>
+                    <strong>2016:</strong> No <strong>Rio de Janeiro</strong>, diante da torcida, a seleção masculina
+                    volta ao
+                    topo com uma campanha perfeita. O ouro em casa coroa o trabalho de Bernardinho e uma nova geração
+                    liderada
+                    por Bruninho e Wallace.
+                </div>
+                <div>
+                    <strong>2020 (Tóquio):</strong> Mesmo em tempos desafiadores, a seleção feminina conquista a
+                    <strong>prata</strong>,
+                    mostrando resiliência e renovação. O voleibol brasileiro segue entre os melhores do mundo.
+                </div>
+                <div>
+                    <strong>2024 (Paris):</strong> A equipe feminina garante o <strong>bronze olímpico</strong>,
+                    mantendo o país
+                    no pódio e provando que o legado do vôlei nacional continua vivo e forte.
+                </div>
+            </div>
+
+            <p class="small" style="margin-top:12px;">
+                Ao longo de décadas, o Brasil transformou o vôlei em mais que um esporte — tornou-se símbolo de garra,
+                coletividade e amor pela camisa. Cada geração construiu uma nova página dessa história gloriosa, que
+                segue
+                inspirando jovens atletas e emocionando torcedores.
+            </p>
+        </section>
+
+
+        <section id="masculino" class="card reveal">
+            <h2>Masculino — Conquistas</h2>
+            <p>
+                A história da seleção masculina de vôlei é marcada por talento, disciplina e uma mentalidade vencedora.
+                Desde os anos 1980, o Brasil se tornou uma potência mundial, colecionando títulos e revolucionando o
+                esporte
+                com gerações lendárias. Sob o comando de técnicos como <strong>Bebeto de Freitas</strong> e
+                <strong>Bernardinho</strong>, o time transformou o vôlei em sinônimo de emoção e excelência.
+            </p>
+            <p>
+                Com atletas icônicos como <strong>Giba</strong>, <strong>Serginho</strong>, <strong>Ricardinho</strong>,
+                <strong>Bruninho</strong> e <strong>Wallace</strong>, o Brasil conquistou o respeito do mundo e
+                protagonizou
+                rivalidades históricas com seleções como Itália, Rússia e Estados Unidos.
+            </p>
+
+            <div class="subtabs" id="mascTabs">
+                <button data-tab="olimpiadas" class="active">Olimpíadas</button>
+                <button data-tab="mundial">Mundial FIVB</button>
+            </div>
+
+            <div id="mascContent">
+                <div data-content="olimpiadas">
+                    <div class="section-row">
+                        <div>
+                            <h3>Olimpíadas — Masculino</h3>
+                            <p class="small">
+                                O Brasil é uma das seleções mais bem-sucedidas da história olímpica, com múltiplos ouros
+                                e pódios
+                                consecutivos desde 1984. Cada geração trouxe sua própria marca, unindo técnica, emoção e
+                                garra.
+                            </p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ano</th>
+                                        <th>Sede</th>
+                                        <th>Medalha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="masc-olym-table"></tbody>
+                            </table>
+                        </div>
+                        <aside class="card">
+                            <h4>Resumo</h4>
+                            <div class="chart-wrap"><canvas id="mascOlympChart"></canvas></div>
+                        </aside>
+                    </div>
+                </div>
+                <div data-content="mundial" style="display:none;">
+                    <div class="section-row">
+                        <div>
+                            <h3>Mundial FIVB — Masculino</h3>
+                            <p class="small">
+                                Entre 2002 e 2010, o Brasil viveu sua era dourada, conquistando <strong>três títulos
+                                    mundiais
+                                    consecutivos</strong> e se tornando referência global em eficiência e trabalho
+                                coletivo. Sob o comando
+                                de Bernardinho, a equipe marcou uma hegemonia raramente vista no esporte.
+                            </p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ano</th>
+                                        <th>Sede</th>
+                                        <th>Medalha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="masc-world-table"></tbody>
+                            </table>
+                        </div>
+                        <aside class="card">
+                            <h4>Resumo</h4>
+                            <div class="chart-wrap"><canvas id="mascWorldChart"></canvas></div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="feminino" class="card reveal">
+            <h2>Feminino — Conquistas</h2>
+            <p>
+                A seleção feminina de vôlei é um símbolo de força, superação e continuidade. Por décadas, o Brasil
+                formou
+                atletas excepcionais que elevaram o nível técnico e inspiraram milhões de torcedoras e jovens jogadoras
+                em todo o país.
+            </p>
+            <p>
+                Sob o comando de <strong>José Roberto Guimarães</strong>, o time conquistou espaço definitivo na elite
+                mundial,
+                tornando-se sinônimo de resiliência e excelência. Com nomes lendários como <strong>Sheilla</strong>,
+                <strong>Fofão</strong>, <strong>Jaqueline</strong>, <strong>Fabiana</strong> e <strong>Thaisa</strong>,
+                o Brasil marcou época com atuações memoráveis e uma mentalidade vencedora que segue viva até hoje.
+            </p>
+            <p>
+                Nos anos 1990 e 2000, o vôlei feminino brasileiro travou duelos intensos com grandes potências, em
+                especial
+                <strong>Cuba</strong> e <strong>Rússia</strong>. As cubanas, conhecidas por sua força e explosão física,
+                dominaram a década de 1990 e criaram uma das rivalidades mais emocionantes da história olímpica. Já as
+                russas,
+                tradicionais e poderosas no bloqueio, protagonizaram finais épicas contra o Brasil, como a semifinal de
+                <strong>Atenas 2004</strong> e a semifinal de <strong>Londres 2012</strong>, ambas decididas ponto a
+                ponto.
+            </p>
+            <p>
+                Essas batalhas ajudaram a moldar o caráter e a maturidade da equipe brasileira, que aprendeu a se
+                reinventar
+                diante das adversidades e consolidou uma geração marcada pela união e pela técnica apurada. Cada
+                conquista
+                representa mais do que uma medalha: é o reflexo de uma trajetória de coragem, dedicação e amor pela
+                camisa verde e amarela.
+            </p>
+
+            <div class="subtabs" id="femTabs">
+                <button data-tab="olimpiadas" class="active">Olimpíadas</button>
+                <button data-tab="mundial">Mundial FIVB</button>
+            </div>
+            <div id="femContent">
+                <div data-content="olimpiadas">
+                    <div class="section-row">
+                        <div>
+                            <h3>Olimpíadas — Feminino</h3>
+                            <p class="small">
+                                As conquistas de <strong>Pequim 2008</strong> e <strong>Londres 2012</strong>
+                                consagraram o Brasil como
+                                uma potência olímpica, com um estilo de jogo equilibrado e vibrante. Foram campanhas
+                                inesquecíveis,
+                                marcadas por viradas emocionantes e vitórias sobre rivais históricos como Cuba, Rússia e
+                                Estados Unidos.
+                            </p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ano</th>
+                                        <th>Sede</th>
+                                        <th>Medalha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fem-olym-table"></tbody>
+                            </table>
+                        </div>
+                        <aside class="card">
+                            <h4>Resumo</h4>
+                            <div class="chart-wrap"><canvas id="femOlympChart"></canvas></div>
+                        </aside>
+                    </div>
+                </div>
+                <div data-content="mundial" style="display:none;">
+                    <div class="section-row">
+                        <div>
+                            <h3>Mundial FIVB — Feminino</h3>
+                            <p class="small">
+                                O Brasil também teve campanhas marcantes nos Mundiais, com pódios frequentes e
+                                rivalidades intensas
+                                contra potências como <strong>Itália</strong>, <strong>Estados Unidos</strong>,
+                                <strong>Cuba</strong> e <strong>Rússia</strong>. Apesar de ainda buscar o ouro inédito,
+                                o desempenho
+                                consistente e a presença constante entre as melhores seleções reforçam o status do
+                                Brasil como
+                                protagonista do voleibol mundial.
+                            </p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ano</th>
+                                        <th>Sede</th>
+                                        <th>Medalha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fem-world-table"></tbody>
+                            </table>
+                        </div>
+                        <aside class="card">
+                            <h4>Resumo</h4>
+                            <div class="chart-wrap"><canvas id="femWorldChart"></canvas></div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <section id="elencos" class="card reveal">
+            <h2>Elencos Olímpicos</h2>
+            <p class="small">
+                Conheça os atletas que representaram o Brasil em cada edição olímpica.
+                Cada elenco carrega uma parte da história do voleibol nacional — jogadores e jogadoras que marcaram
+                época com talento e paixão pela camisa verde e amarela.
+            </p>
+
+            <div class="subtabs" id="elencoTabs">
+                <button data-tab="masculino" class="active">Masculino</button>
+                <button data-tab="feminino">Feminino</button>
+            </div>
+
+            <div id="elencoContent">
+
+                <!-- ================= MASCULINO ================= -->
+                <div data-content="masculino">
+                    <h3>Elencos Olímpicos — Seleção Masculina</h3>
+                    <p class="small">Abaixo, todos os elencos da seleção masculina de vôlei em Olimpíadas, desde 1984.
+                    </p>
+
+                    <details>
+                        <summary><strong>1984 — Los Angeles (Prata)</strong></summary>
+                        <ul>
+                            <li>Bernardo Rocha de Rezende</li>
+                            <li>Mario Xandó</li>
+                            <li>Antônio Carlos "Badalhoca" Gueiros Ribeiro</li>
+                            <li>José Montanaro</li>
+                            <li>Rui Campos Nascimento</li>
+                            <li>Renan Dal Zotto</li>
+                            <li>William Carvalho (William)</li>
+                            <li>Amauri Ribeiro</li>
+                            <li>Marcus Vinícius Simões Freire</li>
+                            <li>Domingos Maracanã</li>
+                            <li>Bernard Rajzman</li>
+                            <li>Fernando "Fernandão" Roscio de Ávila</li>
+                            <li><em>Técnico:</em> Bebeto de Freitas</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>1988 — Seul (4º lugar)</strong></summary>
+                        <ul>
+                            <li>Maurício Lima</li>
+                            <li>Wagner Rocha</li>
+                            <li>Paulo Roese</li>
+                            <li>José Montanaro</li>
+                            <li>Paulo André "Paulão" Jukoski da Silva</li>
+                            <li>Renan Dal Zotto</li>
+                            <li>William Carvalho (William)</li>
+                            <li>Amauri Ribeiro</li>
+                            <li>Antônio Carlos "Carlão" Aguilar Gouvêa</li>
+                            <li>Domingos Maracanã</li>
+                            <li>Leonídio de Pra Filho</li>
+                            <li>André Felipe "Pampa" Falbo Ferreira</li>
+                            <li><em>Técnico:</em> Bebeto de Freitas</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>1992 — Barcelona (Ouro)</strong></summary>
+                        <ul>
+                            <li>Marcelo Negrão</li>
+                            <li>Jorge Edson Souza de Brito</li>
+                            <li>Giovane Farinazzo Gávio</li>
+                            <li>Paulo André "Paulão" Jukoski da Silva</li>
+                            <li>Maurício Lima</li>
+                            <li>Janelson dos Santos Carvalho</li>
+                            <li>Douglas Chiarotti</li>
+                            <li>Antônio Carlos "Carlão" Aguilar Gouvêa</li>
+                            <li>Talmo Curto de Oliveira</li>
+                            <li>André Felipe "Pampa" Falbo Ferreira</li>
+                            <li>Alexandre Tande</li>
+                            <li>Amauri Ribeiro</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>1996 — Atlanta (5º lugar)</strong></summary>
+                        <ul>
+                            <li>Marcelo Negrão</li>
+                            <li>Cássio Leandro Pereira</li>
+                            <li>Giovane Farinazzo Gávio</li>
+                            <li>Paulo André "Paulão" Jukoski da Silva</li>
+                            <li>Maurício Lima</li>
+                            <li>Fábio "Pinha" Paranhos Marcelino</li>
+                            <li>Max Pereira</li>
+                            <li>Nalbert Bitencourt (Nalbert)</li>
+                            <li>Alexandre Tande</li>
+                            <li>Gilson Alves Bernardo</li>
+                            <li>Carlos Schwanke</li>
+                            <li>Antônio Carlos "Carlão" Aguilar Gouvêa</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary><strong>2000 — Sydney (6º lugar)</strong></summary>
+                        <ul>
+                            <li>Marcelo "Marcelinho"</li>
+                            <li>Giovane Farinazzo Gávio</li>
+                            <li>Gilmar "Kid" Nascimento Teixeira Filho</li>
+                            <li>André Heller</li>
+                            <li>Maurício Lima</li>
+                            <li>Gilberto "Giba" Godoy Filho</li>
+                            <li>Douglas Chiarotti</li>
+                            <li>Max Pereira</li>
+                            <li>Nalbert Bitencourt (Nalbert)</li>
+                            <li>Gustavo Endres</li>
+                            <li>Alexandre Tande</li>
+                            <li>Rodolfo "Dante" Amaral</li>
+                            <li><em>Técnico:</em> Radamés Lattari</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2004 — Atenas (Ouro)</strong></summary>
+                        <ul>
+                            <li>Giovane Farinazzo Gávio</li>
+                            <li>André Heller</li>
+                            <li>Maurício Lima</li>
+                            <li>Gilberto "Giba" Godoy Filho</li>
+                            <li>André Nascimento</li>
+                            <li>Sérgio "Serginho" Santos</li>
+                            <li>Anderson Rodrigues</li>
+                            <li>Nalbert Bitencourt (Nalbert)</li>
+                            <li>Gustavo Endres</li>
+                            <li>Rodrigo Santana</li>
+                            <li>Ricardo Garcia (Ricardinho)</li>
+                            <li>Rodolfo "Dante" Amaral</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2008 — Pequim (Prata)</strong></summary>
+                        <ul>
+                            <li>Bruno Rezende</li>
+                            <li>Marcelo "Marcelinho"</li>
+                            <li>André Heller</li>
+                            <li>Samuel Fuchs</li>
+                            <li>Gilberto "Giba" Godoy Filho</li>
+                            <li>Murilo Endres</li>
+                            <li>André Nascimento</li>
+                            <li>Sérgio "Serginho" Santos</li>
+                            <li>Anderson Rodrigues</li>
+                            <li>Gustavo Endres</li>
+                            <li>Rodrigo Santana</li>
+                            <li>Rodolfo "Dante" Amaral</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2012 — Londres (Prata)</strong></summary>
+                        <ul>
+                            <li>Bruno Rezende</li>
+                            <li>Wallace de Souza</li>
+                            <li>Sidney dos Santos (Sidão)</li>
+                            <li>Leandro Vissotto Neves</li>
+                            <li>Gilberto "Giba" Godoy Filho</li>
+                            <li>Murilo Endres</li>
+                            <li>Sérgio "Serginho" Santos</li>
+                            <li>Thiago Soares Alves</li>
+                            <li>Rodrigo Santana</li>
+                            <li>Lucas Saatkamp</li>
+                            <li>Ricardo Garcia (Ricardinho)</li>
+                            <li>Rodolfo "Dante" Amaral</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2016 — Rio de Janeiro (Ouro)</strong></summary>
+                        <ul>
+                            <li>Lucas Saatkamp</li>
+                            <li>Bruno Rezende</li>
+                            <li>Douglas Correia de Souza</li>
+                            <li>Éder Carbonera</li>
+                            <li>Evandro M. Guerra</li>
+                            <li>Luiz Felipe Marques Fonteles (Lipe)</li>
+                            <li>Maurício Borges Almeida Silva</li>
+                            <li>Maurício Luiz de Souza</li>
+                            <li>Ricardo Lucarelli</li>
+                            <li>Sérgio "Serginho" Santos</li>
+                            <li>Wallace de Souza</li>
+                            <li>William Arjona</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2020 — Tóquio (4º lugar)</strong></summary>
+                        <ul>
+                            <li>Bruno Rezende</li>
+                            <li>Maurício Borges Almeida Silva</li>
+                            <li>Fernando Gil Kreling (Cachopa)</li>
+                            <li>Wallace de Souza</li>
+                            <li>Yoandy Leal Hidalgo</li>
+                            <li>Isac Santos</li>
+                            <li>Maurício Luiz de Souza</li>
+                            <li>Douglas Correia de Souza</li>
+                            <li>Lucas Saatkamp</li>
+                            <li>Thales Hoss</li>
+                            <li>Ricardo Lucarelli</li>
+                            <li>Alan Souza</li>
+                            <li><em>Técnico:</em> Renan Dal Zotto</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2024 — Paris (8º lugar)</strong></summary>
+                        <ul>
+                            <li>Bruno Rezende</li>
+                            <li>Lukas Felipe Bergmann</li>
+                            <li>Adriano Fernandes P. X. Cavalcante</li>
+                            <li>Yoandy Leal Hidalgo</li>
+                            <li>Isac Santos</li>
+                            <li>Fernando Gil Kreling (Cachopa)</li>
+                            <li>Lucas Saatkamp</li>
+                            <li>Thales Hoss</li>
+                            <li>Ricardo Lucarelli</li>
+                            <li>Alan Souza</li>
+                            <li>Flávio Resende Gualberto</li>
+                            <li>Darlan Ferreira Souza</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <!-- ================= FEMININO ================= -->
+                <div data-content="feminino" style="display:none;">
+                    <h3>Elencos Olímpicos — Seleção Feminina</h3>
+                    <p class="small">Abaixo, todos os elencos da seleção feminina de vôlei em Olimpíadas, desde 1984.
+                    </p>
+
+                    <details>
+                        <summary><strong>1984 — Los Angeles (7º lugar)</strong></summary>
+                        <ul>
+                            <li>Vera Helena Mossa Leme</li>
+                            <li>Fernanda Silva</li>
+                            <li>Monica da Silva</li>
+                            <li>Maria Isabel Barroso Alencar Salgado</li>
+                            <li>Heloisa Helena Roese</li>
+                            <li>Regina Vilela Santos-Uchoa</li>
+                            <li>Jacqueline Cruz Silva</li>
+                            <li>Ana Maria Richa</li>
+                            <li>Sandra Maria Suruagy Lima</li>
+                            <li>Eliana da Costa</li>
+                            <li>Luiza Machado</li>
+                            <li>Ana Ida</li>
+                            <li><em>Técnico:</em> Ênio Figueiredo</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>1988 — Seul (6º lugar)</strong></summary>
+                        <ul>
+                            <li>Kerly Santos</li>
+                            <li>Ana Beatriz Moser</li>
+                            <li>Vera Helena Mossa Leme</li>
+                            <li>Eliana da Costa</li>
+                            <li>Ana Maria Richa</li>
+                            <li>Maria Castanheira</li>
+                            <li>Ana Cláudia Ramos</li>
+                            <li>Márcia Fu</li>
+                            <li>Ana Lúcia de Camargo Barros</li>
+                            <li>Sandra Maria Suruagy Lima</li>
+                            <li>Fernanda (Fernanda Venturini)</li>
+                            <li>Simone Storm</li>
+                            <li><em>Técnico:</em> Ênio Figueiredo</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>1992 — Barcelona (4º lugar)</strong></summary>
+                        <ul>
+                            <li>Ana Beatriz Moser</li>
+                            <li>Hilma Aparecida Caldeira</li>
+                            <li>Ana Ida</li>
+                            <li>Ana Paula Rodrigues Connelly</li>
+                            <li>Cristina "Tina" Pacheco Lopes</li>
+                            <li>Leila de Gomes de Barros</li>
+                            <li>Cilene Falleiro Rocha (Drewnick)</li>
+                            <li>Ana Lúcia de Camargo Barros</li>
+                            <li>Márcia Fu</li>
+                            <li>Ana Flávia Sanglard</li>
+                            <li>Fernanda Venturini</li>
+                            <li>Hélia "Fofão" Rogério de Souza Pinto</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>1996 — Atlanta (Bronze)</strong></summary>
+                        <ul>
+                            <li>Ana Beatriz Moser</li>
+                            <li>Ana Ida</li>
+                            <li>Ana Paula Rodrigues Connelly</li>
+                            <li>Leila de Gomes de Barros</li>
+                            <li>Hilma Aparecida Caldeira</li>
+                            <li>Virna Dias (Virna)</li>
+                            <li>Márcia Fu</li>
+                            <li>Ericléia "Filó" Bodziak</li>
+                            <li>Ana Flávia Sanglard</li>
+                            <li>Fernanda Venturini</li>
+                            <li>Hélia "Fofão" Rogério de Souza Pinto</li>
+                            <li>Sandra Maria Suruagy Lima</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2000 — Sydney (4º lugar)</strong></summary>
+                        <ul>
+                            <li>Elisângela Almeida de Oliveira</li>
+                            <li>Janina Déia Chagas da Conceição</li>
+                            <li>Raquel Peluci Xavier da Silva</li>
+                            <li>Ricarda Raquel Barbosa Lima</li>
+                            <li>Hélia "Fofão" Rogério de Souza Pinto</li>
+                            <li>Leila de Gomes de Barros</li>
+                            <li>Walewska Oliveira (Walewska)</li>
+                            <li>Virna Dias (Virna)</li>
+                            <li>Karin Rodrigues</li>
+                            <li>Kely Kolasco Fraga</li>
+                            <li>Érika Kelly "Kiki" Pereira Coimbra</li>
+                            <li>Kátia Rodrigues</li>
+                            <li><em>Técnico:</em> Bernardinho</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2004 — Atenas (4º lugar)</strong></summary>
+                        <ul>
+                            <li>Walewska Oliveira (Walewska)</li>
+                            <li>Elisângela Almeida de Oliveira</li>
+                            <li>Érika Kelly "Kiki" Pereira Coimbra</li>
+                            <li>Marianne Steinbrecher (Mari)</li>
+                            <li>Hélia "Fofão" Rogério de Souza Pinto</li>
+                            <li>Valeska "Valeskinha" dos Santos Menezes</li>
+                            <li>Welissa Gonzaga (Sassá)</li>
+                            <li>Virna Dias (Virna)</li>
+                            <li>Ana Beatriz "Bia" Francisco das Chagas</li>
+                            <li>Fernanda Venturini</li>
+                            <li>Arlene de Queiroz Xavier</li>
+                            <li>Fabiana Claudino (Fabiana)</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2008 — Pequim (Ouro)</strong></summary>
+                        <ul>
+                            <li>Walewska Oliveira (Walewska)</li>
+                            <li>Carolina Albuquerque (Carol)</li>
+                            <li>Marianne Steinbrecher (Mari)</li>
+                            <li>Paula Pequeno (Paula)</li>
+                            <li>Thaísa Daher de Menezes</li>
+                            <li>Hélia "Fofão" Rogério de Souza Pinto</li>
+                            <li>Valeska "Valeskinha" dos Santos Menezes</li>
+                            <li>Fabiana Claudino (Fabiana)</li>
+                            <li>Welissa Gonzaga (Sassá)</li>
+                            <li>Jaqueline Carvalho (Jaque)</li>
+                            <li>Sheilla Castro (Sheilla)</li>
+                            <li>Fabi Alvim (Fabi)</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2012 — Londres (Ouro)</strong></summary>
+                        <ul>
+                            <li>Fabiana Claudino (Fabiana)</li>
+                            <li>Danielle Lins (Dani Lins)</li>
+                            <li>Paula Pequeno (Paula)</li>
+                            <li>Adenízia Ferreira (Adenízia)</li>
+                            <li>Thaísa Daher de Menezes</li>
+                            <li>Jaqueline Carvalho (Jaque)</li>
+                            <li>Fernanda "Fernandinha" Ferreira</li>
+                            <li>Tandara Caixeta</li>
+                            <li>Natália Pereira</li>
+                            <li>Sheilla Castro (Sheilla)</li>
+                            <li>Fabi Alvim (Fabi)</li>
+                            <li>Fernanda Garay</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2016 — Rio de Janeiro (5º lugar)</strong></summary>
+                        <ul>
+                            <li>Fabiana Claudino (Fabiana)</li>
+                            <li>Thaísa Daher de Menezes</li>
+                            <li>Jaqueline Carvalho (Jaque)</li>
+                            <li>Sheilla Castro (Sheilla)</li>
+                            <li>Danielle Lins (Dani Lins)</li>
+                            <li>Fernanda Garay</li>
+                            <li>Natália Pereira</li>
+                            <li>Adenízia Ferreira (Adenízia)</li>
+                            <li>Gabriela Braga Guimarães (Gabi)</li>
+                            <li>Josefa Fabiola Almeida de Sousa Alves (Fabiola)</li>
+                            <li>Juciely Cristina Barreto</li>
+                            <li>Leia da Silva Nicolosi</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary><strong>2020 — Tóquio (Prata)</strong></summary>
+                        <ul>
+                            <li>Caroline Gattaz</li>
+                            <li>Rosamaria Montibeller</li>
+                            <li>Macris Fernanda Silva Carneiro</li>
+                            <li>Roberta Ratzke</li>
+                            <li>Gabriela Braga Guimarães (Gabi)</li>
+                            <li>Tandara Caixeta</li>
+                            <li>Natália Pereira</li>
+                            <li>Ana Carolina da Silva (Carol)</li>
+                            <li>Fernanda Garay</li>
+                            <li>Ana Cristina Menezes Oliveira de Souza (Ana Cristina)</li>
+                            <li>Camila Brait</li>
+                            <li>Ana Beatriz Correa (Bia)</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+
+
+                    <details>
+                        <summary><strong>2024 — Paris (Bronze)</strong></summary>
+                        <ul>
+                            <li>Nyeme Alexandre Costa Nunes</li>
+                            <li>Diana Duarte Alecrim</li>
+                            <li>Macris Fernanda Silva Carneiro</li>
+                            <li>Thaísa Daher de Menezes</li>
+                            <li>Rosamaria Montibeller</li>
+                            <li>Roberta Ratzke</li>
+                            <li>Gabriela Braga Guimarães (Gabi)</li>
+                            <li>Ana Cristina Menezes Oliveira de Souza (Ana Cristina)</li>
+                            <li>Natália Araújo</li>
+                            <li>Ana Carolina da Silva (Carol)</li>
+                            <li>Júlia Bergmann</li>
+                            <li>Tainara Lemes Santos</li>
+                            <li>Lorenne Geraldo Teixeira</li>
+                            <li><em>Técnico:</em> José Roberto Guimarães</li>
+                        </ul>
+                    </details>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Comparative chart -->
+        <section id="comparativo" class="card reveal">
+            <h2>Comparativo — Total de Medalhas</h2>
+            <p class="small">Comparação rápida entre as seleções masculina e feminina (todas as competições
+                presentes no
+                dataset).</p>
+            <div class="chart-wrap"><canvas id="compareChart"></canvas></div>
+        </section>
+
+        <section id="idolos" class="card reveal">
+            <h2>Ídolos do Vôlei</h2>
+            <div class="profile-grid" id="profiles"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+
+            </div>
+        </div>
+    </footer>
+
+    <button id="topBtn" class="topbtn" title="Topo">↑</button>
+
+    <script>
+        // ----- dataset -----
+        const medalData = [
+            // Masculino — Olimpíadas
+            { ano: 1984, sede: 'Los Angeles', cat: 'Masculino', torneio: 'Olimpíadas', medal: 'Prata' },
+            { ano: 1992, sede: 'Barcelona', cat: 'Masculino', torneio: 'Olimpíadas', medal: 'Ouro' },
+            { ano: 2004, sede: 'Atenas', cat: 'Masculino', torneio: 'Olimpíadas', medal: 'Ouro' },
+            { ano: 2008, sede: 'Pequim', cat: 'Masculino', torneio: 'Olimpíadas', medal: 'Prata' },
+            { ano: 2012, sede: 'Londres', cat: 'Masculino', torneio: 'Olimpíadas', medal: 'Prata' },
+            { ano: 2016, sede: 'Rio de Janeiro', cat: 'Masculino', torneio: 'Olimpíadas', medal: 'Ouro' },
+
+            // Masculino — Mundiais
+            { ano: 2002, sede: 'Argentina', cat: 'Masculino', torneio: 'Mundial', medal: 'Ouro' },
+            { ano: 2006, sede: 'Japão', cat: 'Masculino', torneio: 'Mundial', medal: 'Ouro' },
+            { ano: 2010, sede: 'Itália', cat: 'Masculino', torneio: 'Mundial', medal: 'Ouro' },
+            { ano: 2014, sede: 'Polônia', cat: 'Masculino', torneio: 'Mundial', medal: 'Prata' },
+            { ano: 2018, sede: 'Itália/Bulgária', cat: 'Masculino', torneio: 'Mundial', medal: 'Prata' },
+            { ano: 2022, sede: 'Polônia/Eslovênia', cat: 'Masculino', torneio: 'Mundial', medal: 'Bronze' },
+
+            // Feminino — Olimpíadas
+            { ano: 1996, sede: 'Atlanta', cat: 'Feminino', torneio: 'Olimpíadas', medal: 'Bronze' },
+            { ano: 2000, sede: 'Sydney', cat: 'Feminino', torneio: 'Olimpíadas', medal: 'Bronze' },
+            { ano: 2008, sede: 'Pequim', cat: 'Feminino', torneio: 'Olimpíadas', medal: 'Ouro' },
+            { ano: 2012, sede: 'Londres', cat: 'Feminino', torneio: 'Olimpíadas', medal: 'Ouro' },
+            { ano: 2020, sede: 'Tóquio', cat: 'Feminino', torneio: 'Olimpíadas', medal: 'Prata' },
+            { ano: 2024, sede: 'Paris', cat: 'Feminino', torneio: 'Olimpíadas', medal: 'Bronze' },
+
+            // Feminino — Mundiais
+            { ano: 1994, sede: 'Brasil', cat: 'Feminino', torneio: 'Mundial', medal: 'Prata' },
+            { ano: 2006, sede: 'Japão', cat: 'Feminino', torneio: 'Mundial', medal: 'Prata' },
+            { ano: 2010, sede: 'Japão', cat: 'Feminino', torneio: 'Mundial', medal: 'Prata' },
+            { ano: 2014, sede: 'Itália', cat: 'Feminino', torneio: 'Mundial', medal: 'Bronze' },
+            { ano: 2022, sede: 'Holanda/Polônia', cat: 'Feminino', torneio: 'Mundial', medal: 'Prata' },
+            { ano: 2025, sede: 'Tailândia', cat: 'Feminino', torneio: 'Mundial', medal: 'Prata' }
+        ];
+
+        // ----- helpers -----
+        function fillTable(tbodyId, items) {
+            const tbody = document.getElementById(tbodyId);
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            items.forEach(m => {
+                const tr = document.createElement('tr');
+                const tdMedal = document.createElement('td');
+                tdMedal.textContent = m.medal;
+                // style medal cell
+                tdMedal.classList.add(m.medal.toLowerCase() === 'ouro' ? 'medal-ouro' : m.medal.toLowerCase() === 'prata' ? 'medal-prata' : 'medal-bronze');
+                tr.innerHTML = `<td>${m.ano}</td><td>${m.sede}</td>`;
+                tr.appendChild(tdMedal);
+                tbody.appendChild(tr);
+            });
+        }
+
+        function countMedals(items) {
+            const count = { Ouro: 0, Prata: 0, Bronze: 0 };
+            items.forEach(i => { if (count[i.medal] !== undefined) count[i.medal]++; });
+            return count;
+        }
+
+        function createBarChartIfNeeded(canvasId, items, title) {
+            const el = document.getElementById(canvasId); if (!el) return null;
+            window._charts = window._charts || {};
+            if (window._charts[canvasId]) return window._charts[canvasId];
+            const counts = countMedals(items);
+            const chart = new Chart(el, {
+                type: 'bar',
+                data: { labels: Object.keys(counts), datasets: [{ label: title, data: Object.values(counts), backgroundColor: ['#ffd700', '#c0c0c0', '#cd7f32'] }] },
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+            });
+            window._charts[canvasId] = chart; return chart;
+        }
+
+        function createCompareChart(canvasId, items) {
+            const el = document.getElementById(canvasId); if (!el) return;
+            const male = items.filter(i => i.cat === 'Masculino').length;
+            const female = items.filter(i => i.cat === 'Feminino').length;
+            new Chart(el, {
+                type: 'doughnut',
+                data: { labels: ['Masculino', 'Feminino'], datasets: [{ data: [male, female], backgroundColor: ['#036', '#c71585'] }] },
+                options: { plugins: { legend: { position: 'bottom' } }, responsive: true }
+            });
+        }
+
+        function renderTables() {
+            fillTable('masc-olym-table', medalData.filter(m => m.cat === 'Masculino' && m.torneio === 'Olimpíadas'));
+            fillTable('masc-world-table', medalData.filter(m => m.cat === 'Masculino' && m.torneio === 'Mundial'));
+            fillTable('fem-olym-table', medalData.filter(m => m.cat === 'Feminino' && m.torneio === 'Olimpíadas'));
+            fillTable('fem-world-table', medalData.filter(m => m.cat === 'Feminino' && m.torneio === 'Mundial'));
+        }
+
+        function initTabs() {
+            function setup(tabContainerId, contentContainerId, defaultTab) {
+                const btns = document.querySelectorAll(`#${tabContainerId} button`);
+                const contents = document.querySelectorAll(`#${contentContainerId} [data-content]`);
+                contents.forEach(el => el.style.display = el.getAttribute('data-content') === defaultTab ? '' : 'none');
+                btns.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === defaultTab));
+                btns.forEach(b => b.addEventListener('click', () => {
+                    btns.forEach(x => x.classList.remove('active'));
+                    b.classList.add('active');
+                    const tab = b.getAttribute('data-tab');
+                    contents.forEach(el => el.style.display = el.getAttribute('data-content') === tab ? '' : 'none');
+                    // lazy charts
+                    if (tabContainerId === 'mascTabs' && tab === 'olimpiadas') createBarChartIfNeeded('mascOlympChart', medalData.filter(m => m.cat === 'Masculino' && m.torneio === 'Olimpíadas'), 'Medalhas Olímpicas (Masculino)');
+                    if (tabContainerId === 'mascTabs' && tab === 'mundial') createBarChartIfNeeded('mascWorldChart', medalData.filter(m => m.cat === 'Masculino' && m.torneio === 'Mundial'), 'Medalhas Mundiais (Masculino)');
+                    if (tabContainerId === 'femTabs' && tab === 'olimpiadas') createBarChartIfNeeded('femOlympChart', medalData.filter(m => m.cat === 'Feminino' && m.torneio === 'Olimpíadas'), 'Medalhas Olímpicas (Feminino)');
+                    if (tabContainerId === 'femTabs' && tab === 'mundial') createBarChartIfNeeded('femWorldChart', medalData.filter(m => m.cat === 'Feminino' && m.torneio === 'Mundial'), 'Medalhas Mundiais (Feminino)');
+                }));
+            }
+            setup('mascTabs', 'mascContent', 'olimpiadas');
+            setup('femTabs', 'femContent', 'olimpiadas');
+        }
+
+        function initProfiles() {
+            const heroes = [
+                { name: 'Giba', bio: 'Atacante, figura central nas conquistas dos anos 2000.', img: 'images/giba.jpg' },
+                { name: 'Serginho', bio: 'Líder em defesas e reconhecido por sua regularidade.', img: 'images/serginho.jpg' },
+                { name: 'Bernardinho', bio: 'Técnico que revolucionou o voleibol brasileiro.', img: 'images/bernardinho.jpg' },
+                { name: 'Ricardinho', bio: 'Levantador criativo, peça-chave no ouro olímpico de 2004.', img: 'images/ricardinho.jpg' },
+                { name: 'Bruninho', bio: 'Levantador e líder técnico, multicampeão com a seleção.', img: 'images/bruninho.jpg' },
+                { name: 'Murilo Endres', bio: 'Ponta versátil e destaque na prata olímpica de 2012.', img: 'images/murilo.jpg' },
+                { name: 'Sheilla', bio: 'Ponta destaque na seleção feminina campeã.', img: 'images/sheilla.jpg' },
+                { name: 'Fernanda Venturini', bio: 'Levantadora talentosa e referência técnica.', img: 'images/venturini.jpg' },
+                { name: 'Thaísa Daher', bio: 'meio de rede bicampeã olímpica e destaque pela força e liderança.', img: 'images/thaisa.jpg' },
+                { name: 'Fofão', bio: 'Levantadora histórica, ouro em Pequim 2008 e referência no esporte.', img: 'images/fofao.jpg' },
+                { name: 'Jaqueline Carvalho', bio: 'Ponta bicampeã olímpica, símbolo de garra e técnica.', img: 'images/jaqueline.jpg' },
+                { name: 'Fabiana Claudino', bio: 'Meio de rede e capitã no ouro de Londres 2012.', img: 'images/fabiana.jpg' }
+            ];
+            const container = document.getElementById('profiles'); if (!container) return; container.innerHTML = '';
+            heroes.forEach(h => {
+                const div = document.createElement('div'); div.className = 'profile';
+                const avatar = document.createElement('div'); avatar.className = 'avatar';
+                const img = document.createElement('img'); img.alt = h.name; img.src = h.img; img.onerror = () => { avatar.textContent = 'Foto'; };
+                avatar.appendChild(img);
+                const meta = document.createElement('div');
+                meta.innerHTML = `<h4>${h.name}</h4><p class="small">${h.bio}</p>`;
+                div.appendChild(avatar); div.appendChild(meta); container.appendChild(div);
+            });
+        }
+
+        // reveal on scroll
+        function initReveal() {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+        }
+
+        // theme toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const root = document.body;
+            const current = root.getAttribute('data-theme');
+            root.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+        });
+
+        // top button
+        document.getElementById('topBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // init
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTables();
+            initTabs();
+            // default visible charts
+            createBarChartIfNeeded('mascOlympChart', medalData.filter(m => m.cat === 'Masculino' && m.torneio === 'Olimpíadas'), 'Medalhas Olímpicas (Masculino)');
+            createBarChartIfNeeded('femOlympChart', medalData.filter(m => m.cat === 'Feminino' && m.torneio === 'Olimpíadas'), 'Medalhas Olímpicas (Feminino)');
+            createCompareChart('compareChart', medalData);
+            initProfiles();
+            initReveal();
+        });
+        // Tabs de elencos olímpicos
+        function initElencoTabs() {
+            const btns = document.querySelectorAll('#elencoTabs button');
+            const contents = document.querySelectorAll('#elencoContent [data-content]');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const tab = btn.getAttribute('data-tab');
+                    contents.forEach(c => c.style.display = c.getAttribute('data-content') === tab ? '' : 'none');
+                });
+            });
+        }
+        window.addEventListener('DOMContentLoaded', initElencoTabs);
+
+
+    </script>
+</body>
+
+</html>
